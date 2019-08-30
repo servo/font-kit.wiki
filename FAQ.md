@@ -21,6 +21,9 @@ in the FreeType source, but they are necessary to match the system rendering. In
 judgment, attempting to reverse engineer and replicate these hacks is not worth the effort and
 risk.
 
+Note that FreeType *has* gone to the effort of closely matching the Windows font rasterizer.
+Therefore, FreeType can be appropriate for a Windows-like rendering if desired.
+
 ## Why can't the FreeType autohinter be replicated in Rust?
 
 Like the Windows TrueType font hinters, the [FreeType autohinter] is also an undocumented and
@@ -34,6 +37,20 @@ For a long time, FreeType was not commonly packaged with TrueType hinting enable
 distributions. Therefore, Linux fonts were designed with the autohinter in mind. Desktop Linux
 users (as well of users of BSD and so forth) have come to expect the results of FreeType
 autohinting.
+
+## What about macOS and iOS?
+
+Unless the application explicitly requests bilevel (black and white) rendering, Apple's text
+rasterizer doesn't do grid-fitting and ignores the TrueType instructions. (An exception may be for
+some CJK fonts that use the hinting instructions to assemble the glyphs—what FreeType calls
+"tricky" fonts. I have not investigated this.) Instead, Apple's font rasterizer uses some simple
+vertical pixel snapping heuristics to align the stems of glyphs to the baseline and x-height. This
+behavior is much easier to replicate, and in fact Pathfinder and `rusttype` can rasterize fonts
+virtually identically to macOS and iOS when appropriately configured.
+
+For the sake of simplicity and consistency with other platforms, `font-kit` includes bindings to
+the native font loading and rasterization services of Core Text and Core Graphics, even though
+these two libraries are not strictly necessary to achieve a macOS-like look.
 
 ## OK, but I don't care about hinting. Can I have a pure-Rust implementation of font loading?
 
