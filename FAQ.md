@@ -15,7 +15,7 @@ basic problem]: that a transform of 3x in the horizontal direction causes overfl
 TrueType fonts due to the pervasive use of 16-bit fixed point coordinates. Microsoft's solution is
 to patch the TrueType instructions in various ways at runtime in order to work around these issues.
 For GDI, the solution is a complex series of hacks; for DirectWrite, the solution is to [ignore all
-horizontal hinting instructions], which still amounts to a series of hacks, albeit a less complex
+horizontal hinting instructions] (though see [this issue]), which still amounts to a series of hacks, albeit a less complex
 one. These hacks are not documented or specified, other than informally in Beat Stamm's book and
 in the FreeType source, but they are necessary to match the system rendering. In the author's
 judgment, attempting to reverse engineer and replicate these hacks is not worth the effort and
@@ -73,5 +73,7 @@ https://docs.microsoft.com/en-us/typography/opentype/spec/ttinst
 
 [ignore all horizontal hinting instructions]:
 https://www.freetype.org/freetype2/docs/subpixel-hinting.html
+
+[this issue]: https://github.com/servo/font-kit/issues/102
 
 [FreeType autohinter]: https://github.com/aseprite/freetype2/tree/master/src/autofit
